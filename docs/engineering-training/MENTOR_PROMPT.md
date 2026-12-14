@@ -183,6 +183,8 @@ ticket seeds** generated from them (§B2, ~12–15 per batch, when fewer than 5 
 
 ## 13. Platform
 
-The "company platform" (Redis, Redpanda/Kafka, RabbitMQ, workers, traffic generator) is
-built later by a coding agent per `platform-brief.md` — naive by design, no planted bugs.
-Laptop has ~6 GB RAM: keep docker-compose profiles light.
+The "company platform" (Redis, Redpanda/Kafka, RabbitMQ, workers) is **never built in one go**.
+Each piece enters as an Enhancement ticket the learner builds, then returns as incidents
+in the learner's own code (see `platform-brief.md`). AI builds only no-learning parts
+(traffic/seed scripts, config) marked `[PREREQUISITE]`, when the next ticket needs them.
+No planted bugs. Laptop has ~6 GB RAM: keep docker-compose profiles light.

@@ -11,6 +11,24 @@ checkpoint results. Ticket text is always written fresh against the current code
 
 ## A. Ticket seeds
 
+### Deviation 2026-12-08 (learner request)
+
+- Platform stage 1 cancelled; platform grows piece by piece through learner-built enhancements.
+- Redis pulled forward: new **ST-002 "Destination pages slow before campaign"** (Slowness-1,
+  hidden: cache-aside, shared cache across instances, TTL, serialization, fail-open, measuring p95)
+  inserted right after ST-001. Stale-data incident on that cache should follow within ~3 tickets
+  (seed ST-015 moves earlier), then the SMS-abuse seed (Redis counters).
+- **ST-002 mentor notes.** Hidden: measure before fixing (p50/p95, load test); what one request
+  really reads (`get_location` also calls `list_all()` for "similar"; the list endpoint filters in Python);
+  shared store across instances vs in-process dict; cache-aside; TTL choice; key design; serialization;
+  fail-open when the store is down; new compose service; config via env.
+  Answers, only when asked: staleness: "content edits a few times a day; a few minutes old is fine;
+  a late rating change is fine; a deleted destination still showing for an hour is NOT fine" ·
+  instances: 3 behind a load balancer, autoscale to 6 during the campaign · traffic: mostly
+  `GET /locations/{id}`, list/search ~20% · bigger DB: no · response change: no, mobile app already released.
+- From here, **seed numbers below are seed IDs, not ticket numbers.** Ticket numbers are
+  assigned when a ticket is written; MASTER_PROGRESS "Up next" shows the real numbers.
+
 ### Batch 1 (written 2026-11-20) — covers months 1–3
 
 Order is the default sequence. Each seed: symptom-style title · family (occurrence) · hidden concepts.
